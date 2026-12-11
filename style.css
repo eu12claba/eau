@@ -1,0 +1,171 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #fff;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+[hidden] { display: none !important; }
+
+#feuille {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+#sonde {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#dessin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.photo {
+  position: absolute;
+  z-index: 1;
+  transition: opacity .2s;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 1.5px 1.2px rgba(29, 36, 64, .3));
+}
+
+.photo.secoue img { animation: secoue .5s ease-in-out; }
+
+@keyframes secoue {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-7deg) scale(1.06); }
+  45% { transform: rotate(6deg) scale(1.06); }
+  70% { transform: rotate(-3deg) scale(1.02); }
+  100% { transform: rotate(0) scale(1); }
+}
+
+body.choisir .photo:not(#gourde) { opacity: .12; }
+
+#choix {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+#choix button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#choix button svg { animation: apparait .25s ease-out both; }
+
+@keyframes apparait {
+  from { transform: scale(.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#saisie {
+  position: absolute;
+  z-index: 2;
+}
+
+#saisie svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#quantite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#unite {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#ok, #gomme {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ok svg, #gomme svg { overflow: visible; }
+
+.bulle {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  animation: monte 1.2s ease-out forwards;
+}
+
+@keyframes monte {
+  0% { transform: translate(-50%, 0) scale(.6); opacity: 0; }
+  15% { transform: translate(-50%, -6px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -46px) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo.secoue img, #choix button svg, .bulle { animation: none; }
+}
